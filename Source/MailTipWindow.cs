@@ -114,9 +114,14 @@ namespace MailTip
             }
             selectedIndex = index;
             MailSummary message = messages[index];
+            string body = service.GetBody(message.Id);
+            GUIPropertyManager.SetProperty("#MailTip.Count", messages.Count.ToString());
+            GUIPropertyManager.SetProperty("#MailTip.Subject", message.Subject);
+            GUIPropertyManager.SetProperty("#MailTip.From", message.From);
+            GUIPropertyManager.SetProperty("#MailTip.Date", message.Date == DateTime.MinValue ? string.Empty : message.Date.ToString("dd.MM.yyyy HH:mm"));
+            GUIPropertyManager.SetProperty("#MailTip.Body", body);
             subjectLabel.Label = message.Subject + "   |   " + message.From;
-            bodyText.Label = "Loading...";
-            bodyText.Label = service.GetBody(message.Id);
+            bodyText.Label = body;
             statusLabel.Label = message.Date == DateTime.MinValue
                 ? settings.Account.Protocol + " " + settings.Account.Host
                 : message.Date.ToString("dd.MM.yyyy HH:mm") + "   |   " + settings.Account.Protocol + " " + settings.Account.Host;
