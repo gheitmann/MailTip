@@ -1,56 +1,104 @@
 # MailTip for MediaPortal 1.39
 
-A clean-room AnyCPU POP3/IMAP mail reader for MediaPortal 1. It shows the
-latest 20 messages of one mailbox, the message body, and allows deleting a
-message.
+A clean-room AnyCPU mail reader for MediaPortal 1. It manages up to ten POP3
+or IMAP mailboxes, shows the message list and body, indicates attachments,
+supports trash/delete, saves attachments and provides a full-screen overlay.
+It publishes the original `#MailTip.*` properties, so existing MailTip skins
+keep working.
 
 ## Features
 
-- POP3 or IMAP, SSL/TLS
-- One account, configured in the plugin setup
-- Password stored with Windows DPAPI (current user), not plain text
-- Latest 20 messages, sorted newest first
-- Subject, sender, date and body
-- Delete with confirmation (POP3 or IMAP)
-- Backdrop, DefaultWideHD, Titan, Apollo and PureVisionHD skin files plus a
-  generic fallback for every other installed skin
+- **Up to ten mailboxes**, each with its own protocol, server, port, SSL/TLS,
+  user, password, provider image, trash folder and message limit.
+- **POP3 and IMAP** via MailKit/MimeKit, with SSL/TLS and STARTTLS.
+- **Message list** with sender, subject, date/time, priority and attachment
+  indicator.
+- **Message view** with sender, date/time, priority, size, subject and body.
+- **Attachments:** attachment count, save to
+  `Documents\MailTip\<subject>`.
+- **Delete / trash:** IMAP messages can be moved to a configured trash folder;
+  POP3 messages are deleted.
+- **Filters and sorting:** all, unread, high priority, with attachments;
+  date ascending/descending, sender, subject.
+- **Overlay window** (`INFO`) with subject, body, attachments and provider
+  image.
+- **Settings** (`MENU`) for mailboxes and general options.
+- **Original window IDs 7970 and 79700**, so existing MailTip skins keep
+  working.
+
+## Protocols
+
+- POP3 and IMAP are supported.
+- **Exchange ActiveSync (EAS) is not included.** EAS is a proprietary
+  Exchange protocol; there is no maintained open-source client library in the
+  MediaPortal 1 ecosystem. POP3/IMAP covers the standard mail providers.
 
 ## Install
 
-The release page provides an MPE1 (recommended) and a ZIP for manual install.
-The MailKit/MimeKit/BouncyCastle dependencies are included in the zip and MPE1.
+The release page provides an MPE1 (recommended) and a ZIP for manual
+installation.
 
 1. Close MediaPortal.
-2. Copy the DLLs to `<MediaPortal>\plugins\windows`.
-3. Enable **MailTip** and open its setup to enter server, port, SSL, user and
-   password.
+2. Copy `Plugins\Windows\MailTip.dll` and the bundled MailKit/MimeKit/
+   BouncyCastle/System.* DLLs to `<MediaPortal>\plugins\windows\`.
+3. Copy the matching `Skins\<skin>\MailTip.xml` and `MailTipOverlay.xml` to
+   `<MediaPortal>\skin\<skin>\`.
+4. Enable **MailTip** in the MediaPortal plugins list and open it from the
+   home or plugins menu.
+5. Open `MENU` -> `Einstellungen` and add your mailbox.
 
 ## Keys
 
-- `OK` / selection: load the message body
-- `DELETE`: delete the selected message after confirmation
-- `INFO`: refresh the mailbox
-- `MENU`: account settings
-- `BACK`: leave the window
+- `MENU` / `CONTEXT MENU`: action menu (mailbox, delete/trash, save
+  attachments, synchronize, settings)
+- `INFO`: full-screen message overlay
+- `DELETE`: delete/trash the selected message
+- `LEFT` / `RIGHT`: move between the list and the action buttons
+- `BACK`: leave the window or overlay
 
-## Scope
+## Properties
 
-- One mailbox per installation (the original supported up to 10)
-- POP3 and IMAP only; Exchange ActiveSync is not included
-- No move-to-trash folder; POP3/IMAP delete is final
-- No full MIME attachment viewer
-
-## Third-party libraries
-
-MailKit 3.6.0, MimeKit 3.6.0, BouncyCastle 1.9.0 and the Microsoft
-System.Memory/System.Buffers packages. All are MIT-licensed; the DLLs are
-included under `lib` and in the plugin package.
+```
+#MailTip.MailboxDescription
+#MailTip.MailboxIncomingHost
+#MailTip.MailboxProviderImage
+#MailTip.MailCount
+#MailTip.MailNumber
+#MailTip.MailSender
+#MailTip.MailSubject
+#MailTip.MailDate
+#MailTip.MailTime
+#MailTip.MailPriority
+#MailTip.MailSize
+#MailTip.MailText
+#MailTip.MailAttachment
+#MailTip.MailEnvelopeImage
+#MailTip.Action
+#MailTip.ReceiveProgress...
+#MailTip.TranslationAction
+#MailTip.TranslationAttachment
+#MailTip.TranslationMailboxEmpty
+#MailTip.TranslationMailboxUndefined
+#MailTip.TranslationNoAttachment
+#MailTip.TranslationOf
+#MailTip.TranslationPriority
+#MailTip.FooterText
+```
 
 ## Build
 
 ```powershell
 .\build.ps1 -MediaPortalPath "C:\Program Files\Team MediaPortal\MediaPortal"
 ```
+
+Requires Windows, .NET Framework 4.x and MediaPortal 1.39. The MailKit,
+MimeKit, BouncyCastle and System.* assemblies are bundled in `lib`.
+
+## Scope
+
+This is a clean-room implementation. It does not use Micropolis code or
+binaries. EAS is intentionally omitted because it needs a proprietary
+Exchange protocol implementation; POP3 and IMAP are fully implemented.
 
 ## Licence
 

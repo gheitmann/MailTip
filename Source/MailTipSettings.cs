@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using System.Web.Script.Serialization;
@@ -8,21 +9,47 @@ namespace MailTip
 {
     internal sealed class MailAccount
     {
+        public string Name { get; set; }
         public string Protocol { get; set; }
         public string Host { get; set; }
         public int Port { get; set; }
         public bool UseSsl { get; set; }
         public string User { get; set; }
         public string PasswordCipher { get; set; }
+        public string ProviderImage { get; set; }
+        public string TrashFolder { get; set; }
+        public int MaxMessages { get; set; }
+        public bool DownloadAttachments { get; set; }
 
-        internal MailAccount()
+        public MailAccount()
         {
+            Name = string.Empty;
             Protocol = "IMAP";
             Host = string.Empty;
             Port = 993;
             UseSsl = true;
             User = string.Empty;
             PasswordCipher = string.Empty;
+            ProviderImage = string.Empty;
+            TrashFolder = string.Empty;
+            MaxMessages = 25;
+            DownloadAttachments = true;
+        }
+
+        internal string DisplayName
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(Name))
+                {
+                    return Name;
+                }
+                if (!string.IsNullOrEmpty(User))
+                {
+                    return User;
+                }
+                return Host;
+            }
         }
 
         internal string GetPassword()
@@ -54,17 +81,100 @@ namespace MailTip
             byte[] data = ProtectedData.Protect(plain, null, DataProtectionScope.CurrentUser);
             PasswordCipher = Convert.ToBase64String(data);
         }
+
+        internal MailAccount Clone()
+        {
+            return new MailAccount
+            {
+                Name = Name,
+                Protocol = Protocol,
+                Host = Host,
+                Port = Port,
+                UseSsl = UseSsl,
+                User = User,
+                PasswordCipher = PasswordCipher,
+                ProviderImage = ProviderImage,
+                TrashFolder = TrashFolder,
+                MaxMessages = MaxMessages,
+                DownloadAttachments = DownloadAttachments
+            };
+        }
+
+        internal void Normalize()
+        {
+            if (string.IsNullOrEmpty(Protocol))
+            {
+                Protocol = "IMAP";
+            }
+            if (Port <= 0)
+            {
+                Port = Protocol == "POP3" ? (UseSsl ? 995 : 110) : (UseSsl ? 993 : 143);
+            }
+            if (MaxMessages < 1 || MaxMessages > 200)
+            {
+                MaxMessages = 25;
+            }
+        }
     }
 
     internal sealed class MailTipSettings
     {
         private const string Section = "MailTip";
 
-        public MailAccount Account { get; set; }
+        public List<MailAccount> Accounts { get; set; }
+        public int ActiveAccountIndex { get; set; }
+        public int RefreshSeconds { get; set; }
+        public string SortOrder { get; set; }
+        public string Filter { get; set; }
 
         internal MailTipSettings()
         {
-            Account = new MailAccount();
+            Accounts = new List<MailAccount>();
+            ActiveAccountIndex = 0;
+            RefreshSeconds = 5;
+            SortOrder = "DateDesc";
+            Filter = "All";
+        }
+
+        internal MailAccount ActiveAccount
+        {
+            get
+            {
+                Normalize();
+                return Accounts[ActiveAccountIndex];
+            }
+        }
+
+        internal void Normalize()
+        {
+            if (Accounts == null)
+            {
+                Accounts = new List<MailAccount>();
+            }
+            if (Accounts.Count == 0)
+            {
+                Accounts.Add(new MailAccount());
+            }
+            foreach (MailAccount account in Accounts)
+            {
+                account.Normalize();
+            }
+            if (ActiveAccountIndex < 0 || ActiveAccountIndex >= Accounts.Count)
+            {
+                ActiveAccountIndex = 0;
+            }
+            if (RefreshSeconds < 1 || RefreshSeconds > 3600)
+            {
+                RefreshSeconds = 5;
+            }
+            if (string.IsNullOrEmpty(SortOrder))
+            {
+                SortOrder = "DateDesc";
+            }
+            if (string.IsNullOrEmpty(Filter))
+            {
+                Filter = "All";
+            }
         }
 
         internal static MailTipSettings Load()
@@ -74,13 +184,30 @@ namespace MailTip
             {
                 using (Settings reader = new MPSettings())
                 {
-                    string json = reader.GetValueAsString(Section, "account", string.Empty);
+                    string json = reader.GetValueAsString(Section, "accounts", string.Empty);
                     if (!string.IsNullOrEmpty(json))
                     {
-                        MailAccount account = new JavaScriptSerializer().Deserialize<MailAccount>(json);
-                        if (account != null)
+                        List<MailAccount> accounts = new JavaScriptSerializer().Deserialize<List<MailAccount>>(json);
+                        if (accounts != null)
                         {
-                            settings.Account = account;
+                            settings.Accounts = accounts;
+                        }
+                    }
+                    settings.ActiveAccountIndex = reader.GetValueAsInt(Section, "activeAccount", 0);
+                    settings.RefreshSeconds = reader.GetValueAsInt(Section, "refreshSeconds", 5);
+                    settings.SortOrder = reader.GetValueAsString(Section, "sortOrder", "DateDesc");
+                    settings.Filter = reader.GetValueAsString(Section, "filter", "All");
+
+                    if (settings.Accounts.Count == 0)
+                    {
+                        string legacy = reader.GetValueAsString(Section, "account", string.Empty);
+                        if (!string.IsNullOrEmpty(legacy))
+                        {
+                            MailAccount account = new JavaScriptSerializer().Deserialize<MailAccount>(legacy);
+                            if (account != null)
+                            {
+                                settings.Accounts.Add(account);
+                            }
                         }
                     }
                 }
@@ -88,19 +215,21 @@ namespace MailTip
             catch
             {
             }
-            if (settings.Account.Port <= 0)
-            {
-                settings.Account.Port = settings.Account.Protocol == "POP3" ? 995 : 993;
-            }
+            settings.Normalize();
             return settings;
         }
 
         internal void Save()
         {
-            string json = new JavaScriptSerializer().Serialize(Account);
+            Normalize();
+            string json = new JavaScriptSerializer().Serialize(Accounts);
             using (Settings writer = new MPSettings())
             {
-                writer.SetValue(Section, "account", json);
+                writer.SetValue(Section, "accounts", json);
+                writer.SetValue(Section, "activeAccount", ActiveAccountIndex);
+                writer.SetValue(Section, "refreshSeconds", RefreshSeconds);
+                writer.SetValue(Section, "sortOrder", SortOrder);
+                writer.SetValue(Section, "filter", Filter);
             }
         }
     }
