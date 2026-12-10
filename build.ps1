@@ -35,7 +35,7 @@ Copy-Item (Join-Path $root "SKINNING.md") (Join-Path $stage "SKINNING.md")
 Copy-Item (Join-Path $root "LICENSE") (Join-Path $stage "LICENSE")
 Copy-Item (Join-Path $source "*.cs") (Join-Path $stage "Source")
 Copy-Item (Join-Path $source "Properties\AssemblyInfo.cs") (Join-Path $stage "Source")
-$version = "2.0.0"
+$version = "2.1.0"
 $zip = Join-Path $Output "MailTip-$version-AnyCPU.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip -CompressionLevel Optimal

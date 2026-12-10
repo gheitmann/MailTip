@@ -1,0 +1,129 @@
+{
+  "name": "MailTip",
+  "id": "7d2a1b63-9c55-4b82-ad4e-6f3a8b0c1d25",
+  "version": [
+    2,
+    1,
+    0,
+    0
+  ],
+  "author": "Backdrop project",
+  "homepage": "https://github.com/gheitmann/MailTip",
+  "forum_page": "https://github.com/gheitmann/MailTip",
+  "description": "POP3 and IMAP mail checker with message list, preview and attachments.",
+  "release_date": "2026-12-10T00:00:00",
+  "files": [
+    {
+      "local": "dist/MailTip.dll",
+      "dest": "%Plugins%\\Windows\\MailTip.dll"
+    },
+    {
+      "local": "lib/BouncyCastle.Crypto.dll",
+      "dest": "%Plugins%\\Windows\\BouncyCastle.Crypto.dll"
+    },
+    {
+      "local": "lib/MailKit.dll",
+      "dest": "%Plugins%\\Windows\\MailKit.dll"
+    },
+    {
+      "local": "lib/MimeKit.dll",
+      "dest": "%Plugins%\\Windows\\MimeKit.dll"
+    },
+    {
+      "local": "lib/System.Buffers.dll",
+      "dest": "%Plugins%\\Windows\\System.Buffers.dll"
+    },
+    {
+      "local": "lib/System.Memory.dll",
+      "dest": "%Plugins%\\Windows\\System.Memory.dll"
+    },
+    {
+      "local": "lib/System.Numerics.Vectors.dll",
+      "dest": "%Plugins%\\Windows\\System.Numerics.Vectors.dll"
+    },
+    {
+      "local": "lib/System.Runtime.CompilerServices.Unsafe.dll",
+      "dest": "%Plugins%\\Windows\\System.Runtime.CompilerServices.Unsafe.dll"
+    },
+    {
+      "local": "lib/System.Threading.Tasks.Extensions.dll",
+      "dest": "%Plugins%\\Windows\\System.Threading.Tasks.Extensions.dll"
+    },
+    {
+      "local": "Skins/Apollo/MailTip.xml",
+      "dest": "%Skin%\\Apollo\\MailTip.xml"
+    },
+    {
+      "local": "Skins/Apollo/MailTipOverlay.xml",
+      "dest": "%Skin%\\Apollo\\MailTipOverlay.xml"
+    },
+    {
+      "local": "Skins/Backdrop/MailTip.xml",
+      "dest": "%Skin%\\Backdrop\\MailTip.xml"
+    },
+    {
+      "local": "Skins/Backdrop/MailTipOverlay.xml",
+      "dest": "%Skin%\\Backdrop\\MailTipOverlay.xml"
+    },
+    {
+      "local": "Skins/DefaultWideHD/MailTip.xml",
+      "dest": "%Skin%\\DefaultWideHD\\MailTip.xml"
+    },
+    {
+      "local": "Skins/DefaultWideHD/MailTipOverlay.xml",
+      "dest": "%Skin%\\DefaultWideHD\\MailTipOverlay.xml"
+    },
+    {
+      "local": "Skins/PureVisionHD 1080/MailTip.xml",
+      "dest": "%Skin%\\PureVisionHD 1080\\MailTip.xml"
+    },
+    {
+      "local": "Skins/PureVisionHD 1080/MailTipOverlay.xml",
+      "dest": "%Skin%\\PureVisionHD 1080\\MailTipOverlay.xml"
+    },
+    {
+      "local": "Skins/PureVisionHD 1080 XMAS 2025/MailTip.xml",
+      "dest": "%Skin%\\PureVisionHD 1080 XMAS 2025\\MailTip.xml"
+    },
+    {
+      "local": "Skins/PureVisionHD 1080 XMAS 2025/MailTipOverlay.xml",
+      "dest": "%Skin%\\PureVisionHD 1080 XMAS 2025\\MailTipOverlay.xml"
+    },
+    {
+      "local": "Skins/Titan/MailTip.xml",
+      "dest": "%Skin%\\Titan\\MailTip.xml"
+    },
+    {
+      "local": "Skins/Titan/MailTipOverlay.xml",
+      "dest": "%Skin%\\Titan\\MailTipOverlay.xml"
+    },
+    {
+      "local": "Skins/Generic/MailTip.xml",
+      "dest": "%Skin%\\[DEFAULT]\\MailTip.xml",
+      "type": "GenericSkinFile",
+      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "update": "NeverOverwrite"
+    },
+    {
+      "local": "Skins/Generic/MailTipOverlay.xml",
+      "dest": "%Skin%\\[DEFAULT]\\MailTipOverlay.xml",
+      "type": "GenericSkinFile",
+      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "update": "NeverOverwrite"
+    },
+    {
+      "local": "Skins/Generic/Media/MailTip_focus.png",
+      "dest": "%Skin%\\[DEFAULT]\\Media\\MailTip_focus.png",
+      "type": "GenericSkinFile",
+      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "update": "NeverOverwrite"
+    },
+    {
+      "local": "Skins/Generic/Media/MailTip_panel.png",
+      "dest": "%Skin%\\[DEFAULT]\\Media\\MailTip_panel.png",
+      "type": "GenericSkinFile",
+      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "update": "NeverOverwrite"
+    }
+  ]
+}

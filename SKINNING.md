@@ -92,3 +92,11 @@ and `Label3` for the date/time. `IconImage` is set to `high.png`, `normal.png`,
 The included layout uses `black.png` as background and does not depend on
 skin-specific MailTip media. The provider image property is empty unless the
 account defines a `ProviderImage` file name.
+
+## Loading behaviour
+
+The mailbox is fetched in the background. On open `#MailTip.Action` shows
+`Receive` and `#MailTip.ReceiveProgress...` shows `...`; the list,
+`#MailTip.MailCount` and the `#MailTip.Mail*` properties fill in when the
+server answers. A slow or unreachable server therefore no longer stalls the
+render loop.

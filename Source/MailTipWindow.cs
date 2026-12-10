@@ -19,6 +19,8 @@ namespace MailTip
         private int selectedIndex;
         private bool german;
         private System.Windows.Forms.Timer refreshTimer;
+        private volatile bool loading;
+        private bool destroyed;
 
         public MailTipWindow()
         {
@@ -39,6 +41,8 @@ namespace MailTip
         protected override void OnPageLoad()
         {
             base.OnPageLoad();
+            destroyed = false;
+            loading = false;
             settings = MailTipSettings.Load();
             german = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("de", StringComparison.OrdinalIgnoreCase);
             SetTranslations();
@@ -52,6 +56,7 @@ namespace MailTip
 
         protected override void OnPageDestroy(int newWindowId)
         {
+            destroyed = true;
             if (refreshTimer != null)
             {
                 refreshTimer.Stop();
@@ -68,6 +73,11 @@ namespace MailTip
 
         private void LoadMessages(bool preserveSelection)
         {
+            if (loading)
+            {
+                return;
+            }
+
             string previousId = null;
             if (preserveSelection && messages != null && selectedIndex >= 0 && selectedIndex < messages.Count)
             {
@@ -86,8 +96,6 @@ namespace MailTip
             Set("MailboxDescription", account.DisplayName);
             Set("MailboxIncomingHost", account.Host);
             Set("MailboxProviderImage", account.ProviderImage);
-            Set("Action", "Receive");
-            Set("ReceiveProgress...", "...");
 
             if (string.IsNullOrEmpty(account.Host) || string.IsNullOrEmpty(account.User))
             {
@@ -102,63 +110,126 @@ namespace MailTip
                 return;
             }
 
-            GUIWaitCursor.Show();
-            try
+            loading = true;
+            Set("Action", "Receive");
+            Set("ReceiveProgress...", "...");
+
+            MailLoadRequest pending = new MailLoadRequest();
+            pending.Account = account;
+            pending.PreviousId = previousId;
+
+            // Talking to the mail server on the render thread froze MediaPortal
+            // for the whole server timeout; the fetch now runs in the background.
+            System.Threading.ThreadPool.QueueUserWorkItem(delegate
             {
-                service = new MailService();
-                service.Load(account, account.MaxMessages, account.DownloadAttachments);
-                List<MailMessageInfo> loaded = service.GetMessages();
-                messages = ApplyFilterAndSort(loaded);
-                Set("Action", "Idle");
-                Set("ReceiveProgress...", string.Empty);
-                Set("MailCount", messages.Count.ToString(CultureInfo.InvariantCulture));
-                PopulateList();
-                if (messages.Count > 0)
+                MailService created = null;
+                List<MailMessageInfo> loaded = null;
+                Exception failure = null;
+                try
                 {
-                    int index = 0;
-                    if (previousId != null)
-                    {
-                        for (int i = 0; i < messages.Count; i++)
-                        {
-                            if (messages[i].Id == previousId)
-                            {
-                                index = i;
-                                break;
-                            }
-                        }
-                    }
-                    selectedIndex = index;
-                    if (messageList != null)
-                    {
-                        messageList.SelectedListItemIndex = index;
-                    }
-                    DisplayMessage(index);
+                    created = new MailService();
+                    created.Load(pending.Account, pending.Account.MaxMessages, pending.Account.DownloadAttachments);
+                    loaded = created.GetMessages();
                 }
-                else
+                catch (Exception error)
                 {
-                    ClearMessageProperties();
+                    failure = error;
                 }
+                pending.Service = created;
+                pending.Messages = loaded;
+                pending.Error = failure;
+                try
+                {
+                    GUIWindowManager.SendThreadCallback(OnMessagesLoaded, 0, 0, pending);
+                }
+                catch
+                {
+                    loading = false;
+                    if (created != null)
+                    {
+                        created.Dispose();
+                    }
+                }
+            });
+        }
+
+        private sealed class MailLoadRequest
+        {
+            internal MailAccount Account;
+            internal string PreviousId;
+            internal MailService Service;
+            internal List<MailMessageInfo> Messages;
+            internal Exception Error;
+        }
+
+        private int OnMessagesLoaded(int param1, int param2, object data)
+        {
+            MailLoadRequest request = data as MailLoadRequest;
+            loading = false;
+            if (request == null)
+            {
+                return 0;
             }
-            catch (Exception error)
+            if (destroyed)
+            {
+                if (request.Service != null)
+                {
+                    request.Service.Dispose();
+                }
+                return 0;
+            }
+
+            if (request.Error != null)
             {
                 Set("Action", "Idle");
                 Set("ReceiveProgress...", string.Empty);
                 Set("MailCount", "0");
-                Set("MailboxDescription", account.DisplayName);
-                Set("MailboxIncomingHost", account.Host);
-                Set("MailboxProviderImage", account.ProviderImage);
+                Set("MailboxDescription", request.Account.DisplayName);
+                Set("MailboxIncomingHost", request.Account.Host);
+                Set("MailboxProviderImage", request.Account.ProviderImage);
                 Set("TranslationMailboxEmpty", T("Postfach konnte nicht geladen werden", "Mailbox could not be loaded"));
                 if (messageList != null)
                 {
                     messageList.Clear();
                 }
                 ClearMessageProperties();
-                Log.Error("MailTip: " + error);
+                Log.Error("MailTip: " + request.Error);
+                return 0;
             }
-            finally
+
+            service = request.Service;
+            messages = ApplyFilterAndSort(request.Messages ?? new List<MailMessageInfo>());
+            Log.Info("MailTip: loaded " + messages.Count + " message(s) from " + request.Account.Host);
+            Set("Action", "Idle");
+            Set("ReceiveProgress...", string.Empty);
+            Set("MailCount", messages.Count.ToString(CultureInfo.InvariantCulture));
+            PopulateList();
+            if (messages.Count > 0)
             {
-                GUIWaitCursor.Hide();
+                int index = 0;
+                if (request.PreviousId != null)
+                {
+                    for (int i = 0; i < messages.Count; i++)
+                    {
+                        if (messages[i].Id == request.PreviousId)
+                        {
+                            index = i;
+                            break;
+                        }
+                    }
+                }
+                selectedIndex = index;
+                if (messageList != null)
+                {
+                    messageList.SelectedListItemIndex = index;
+                }
+                DisplayMessage(index);
             }
+            else
+            {
+                ClearMessageProperties();
+            }
+            return 0;
         }
 
         private List<MailMessageInfo> ApplyFilterAndSort(List<MailMessageInfo> source)
