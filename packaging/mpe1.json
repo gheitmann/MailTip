@@ -66,30 +66,6 @@
       "dest": "%Skin%\\Backdrop\\MailTipOverlay.xml"
     },
     {
-      "local": "Skins/DefaultWideHD/MailTip.xml",
-      "dest": "%Skin%\\DefaultWideHD\\MailTip.xml"
-    },
-    {
-      "local": "Skins/DefaultWideHD/MailTipOverlay.xml",
-      "dest": "%Skin%\\DefaultWideHD\\MailTipOverlay.xml"
-    },
-    {
-      "local": "Skins/PureVisionHD 1080/MailTip.xml",
-      "dest": "%Skin%\\PureVisionHD 1080\\MailTip.xml"
-    },
-    {
-      "local": "Skins/PureVisionHD 1080/MailTipOverlay.xml",
-      "dest": "%Skin%\\PureVisionHD 1080\\MailTipOverlay.xml"
-    },
-    {
-      "local": "Skins/PureVisionHD 1080 XMAS 2025/MailTip.xml",
-      "dest": "%Skin%\\PureVisionHD 1080 XMAS 2025\\MailTip.xml"
-    },
-    {
-      "local": "Skins/PureVisionHD 1080 XMAS 2025/MailTipOverlay.xml",
-      "dest": "%Skin%\\PureVisionHD 1080 XMAS 2025\\MailTipOverlay.xml"
-    },
-    {
       "local": "Skins/Titan/MailTip.xml",
       "dest": "%Skin%\\Titan\\MailTip.xml"
     },
@@ -101,28 +77,28 @@
       "local": "Skins/Generic/MailTip.xml",
       "dest": "%Skin%\\[DEFAULT]\\MailTip.xml",
       "type": "GenericSkinFile",
-      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "param": "Apollo,Backdrop,Titan",
       "update": "NeverOverwrite"
     },
     {
       "local": "Skins/Generic/MailTipOverlay.xml",
       "dest": "%Skin%\\[DEFAULT]\\MailTipOverlay.xml",
       "type": "GenericSkinFile",
-      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "param": "Apollo,Backdrop,Titan",
       "update": "NeverOverwrite"
     },
     {
       "local": "Skins/Generic/Media/MailTip_focus.png",
       "dest": "%Skin%\\[DEFAULT]\\Media\\MailTip_focus.png",
       "type": "GenericSkinFile",
-      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "param": "Apollo,Backdrop,Titan",
       "update": "NeverOverwrite"
     },
     {
       "local": "Skins/Generic/Media/MailTip_panel.png",
       "dest": "%Skin%\\[DEFAULT]\\Media\\MailTip_panel.png",
       "type": "GenericSkinFile",
-      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "param": "Apollo,Backdrop,Titan",
       "update": "NeverOverwrite"
     }
   ]
