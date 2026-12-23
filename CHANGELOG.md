@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.1 – 2026-12-23
+
+### Added
+
+- Per-skin `MailTip.xml` and `MailTipOverlay.xml` layouts for all 26 selectable
+  MediaPortal 1.39 skins, scaled to each skin reference resolution. Existing
+  skin-local files on DefaultWideHD, LCARS and PureVisionHD variants are
+  protected with `NeverOverwrite`; aMPed imports `aMPed.settings.xml` so its
+  list-width define resolves.
+- `tools/generate_skins.py` and XML escaping in `tools/build_mpe1.py` for skin
+  names containing `&`.
+
 ## 2.1.0 – 2026-12-10
 
 ### Fixed

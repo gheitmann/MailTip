@@ -12,11 +12,15 @@ to place a listcontrol, labels, a textbox and the action buttons.
 
 The MPE1 installs:
 
-- polished files for **DefaultWideHD**, **Backdrop**, **Titan**, **Apollo** and
-- **PureVisionHD 1080** (including the XMAS variant)
-- a **generic fallback** via `GenericSkinFile` into every other installed skin,
-  skipped for the skins above
-- generic media assets into the fallback skins
+- polished files for **Backdrop**, **Titan** and **Apollo**
+- per-skin layouts for all 26 selectable MediaPortal 1.39 skins
+  (`Skins\<skin>\MailTip.xml` and `MailTipOverlay.xml`, scaled from the generic
+  layout to the skin reference resolution; existing skin-local files on
+  DefaultWideHD, LCARS, PureVisionHD 1080 and PureVisionHD 1080 XMAS 2026 are
+  installed `NeverOverwrite`; aMPed includes `aMPed.settings.xml` for its skin
+  defines)
+- a **generic fallback** via `GenericSkinFile` into every other installed skin
+- generic media assets into every supported skin
 
 The fallback files are installed with `NeverOverwrite`, so skin-specific files
 always win. All included layouts use only `font10`, `font11`, `font12`,
