@@ -41,9 +41,10 @@ installation.
 1. Close MediaPortal.
 2. Copy `Plugins\Windows\MailTip.dll` and the bundled MailKit/MimeKit/
    BouncyCastle/System.* DLLs to `<MediaPortal>\plugins\windows\`.
-3. Copy the matching `Skins\<skin>\MailTip.xml` and `MailTipOverlay.xml` to
-   `<MediaPortal>\skin\<skin>\` (layouts are included for all 26 selectable
-   1.39 skins).
+3. Use a skin that provides `MailTip.xml` and `MailTipOverlay.xml` (Titan,
+   DefaultWideHD and the other maintained MediaPortal 1.39 skins do;
+   third-party skins can add their own layouts using the control contract in
+   `SKINNING.md`).
 4. Enable **MailTip** in the MediaPortal plugins list and open it from the
    home or plugins menu.
 5. Open `MENU` -> `Einstellungen` and add your mailbox.
@@ -94,6 +95,15 @@ installation.
 
 Requires Windows, .NET Framework 4.x and MediaPortal 1.39. The MailKit,
 MimeKit, BouncyCastle and System.* assemblies are bundled in `lib`.
+
+The build writes `dist\MailTip-2.1.2-AnyCPU.zip` and
+`dist\MailTip-2.1.2.mpe1` plus SHA256 files.
+
+## Version
+
+- Package: `2.1.2` (the package ships only the plugin DLLs under
+  `Plugins\Windows`, no `%Skin%` files; the window layouts are maintained in
+  the skin projects)
 
 ## Scope
 

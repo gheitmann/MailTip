@@ -8,23 +8,12 @@ MailTip uses two windows:
 The plugin publishes all data as `#MailTip.*` properties, so a skin only has
 to place a listcontrol, labels, a textbox and the action buttons.
 
-## Installation strategy
+## Layouts
 
-The MPE1 installs:
-
-- polished files for **Backdrop**, **Titan** and **Apollo**
-- per-skin layouts for all 26 selectable MediaPortal 1.39 skins
-  (`Skins\<skin>\MailTip.xml` and `MailTipOverlay.xml`, scaled from the generic
-  layout to the skin reference resolution; existing skin-local files on
-  DefaultWideHD, LCARS, PureVisionHD 1080 and PureVisionHD 1080 XMAS 2026 are
-  installed `NeverOverwrite`; aMPed includes `aMPed.settings.xml` for its skin
-  defines)
-- a **generic fallback** via `GenericSkinFile` into every other installed skin
-- generic media assets into every supported skin
-
-The fallback files are installed with `NeverOverwrite`, so skin-specific files
-always win. All included layouts use only `font10`, `font11`, `font12`,
-`font14` and `font16`, which are present in all supported skins.
+The `MailTip.xml` and `MailTipOverlay.xml` layouts are maintained by the skin
+projects, not by this plugin repository or its packages. Titan, DefaultWideHD
+and the other maintained MediaPortal 1.39 skins ship both files; third-party
+skins can add their own layouts using the control contract below.
 
 ## Controls – MailTip.xml (7970)
 
@@ -87,8 +76,8 @@ and `Label3` for the date/time. `IconImage` is set to `high.png`, `normal.png`,
 
 ## Customising
 
-1. Copy `Skins\Generic\MailTip.xml` and `MailTipOverlay.xml` into your skin
-   folder.
+1. Copy `MailTip.xml` and `MailTipOverlay.xml` from a maintained skin into your
+   skin folder.
 2. Adjust positions, fonts and textures.
 3. Keep the control IDs and types unchanged.
 4. Do not change the window IDs.

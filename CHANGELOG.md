@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.2 – 2026-12-25
+
+### Changed
+
+- The package ships only `Plugins\Windows\MailTip.dll` and its bundled
+  MailKit/MimeKit/BouncyCastle/System.* assemblies; all `%Skin%` entries were
+  removed because the maintained skins own `MailTip.xml` and
+  `MailTipOverlay.xml`.
+
 ## 2.1.1 – 2026-12-23
 
 ### Added
