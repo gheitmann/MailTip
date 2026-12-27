@@ -114,3 +114,15 @@ Exchange protocol implementation; POP3 and IMAP are fully implemented.
 ## Licence
 
 GNU GPL v3. See `LICENSE`.
+
+<!-- final-verification-screenshots -->
+## Screenshots
+
+Curated fullscreen screenshots from the MediaPortal 1.39 end-to-end verification (MailTip, x64, 1920x1080, seeded test data):
+
+| Skin | View | Screenshot |
+| --- | --- | --- |
+| Apollo | Interaction state | ![MailTip - Apollo - Interaction state](docs/screenshots/x64-Apollo-interact-02.png) |
+| Apollo | Main window | ![MailTip - Apollo - Main window](docs/screenshots/x64-Apollo-main-01.png) |
+| Ares | Interaction state | ![MailTip - Ares - Interaction state](docs/screenshots/x64-Ares-interact-02.png) |
+| Ares | Main window | ![MailTip - Ares - Main window](docs/screenshots/x64-Ares-main-01.png) |
