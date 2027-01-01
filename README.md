@@ -1,5 +1,13 @@
 # MailTip for MediaPortal 1.39
 
+## Original project
+
+- Original repository: https://www.team-mediaportal.com/extensions/plugins/system-utilities/email/mailtip
+- Original author(s): Micropolis
+- Licence: No licence information was published in the original extension listing; the MediaPortal 1.39 port is released under GNU GPL v3 (see LICENSE).
+- This repository is an unofficial MediaPortal 1.39 port maintained by the
+  Mediaportal-Plugin-Team. All credit for the original work remains with its authors.
+
 A clean-room AnyCPU mail reader for MediaPortal 1. It manages up to ten POP3
 or IMAP mailboxes, shows the message list and body, indicates attachments,
 supports trash/delete, saves attachments and provides a full-screen overlay.
